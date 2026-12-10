@@ -1,0 +1,409 @@
+<!-- Shared engraving patterns for the placeholder card art -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern
+      id="hatch"
+      width="3"
+      height="3"
+      patternUnits="userSpaceOnUse"
+      patternTransform="rotate(45)"
+    >
+      <line x1="0" y1="0" x2="0" y2="3" stroke="currentColor" stroke-width="0.6" />
+    </pattern>
+    <pattern
+      id="crosshatch"
+      width="3"
+      height="3"
+      patternUnits="userSpaceOnUse"
+      patternTransform="rotate(45)"
+    >
+      <path d="M0 0V3M0 0H3" stroke="currentColor" stroke-width="0.5" fill="none" />
+    </pattern>
+  </defs>
+</svg>
+
+<!-- Navigation -->
+<nav class="nav">
+  <a class="nav-brand" href="./" (click)="chooseAnother(); $event.preventDefault()">Kai-Hui Yang</a>
+  <div class="nav-links">
+    @if (chosen()) {
+      <a href="#reading">Reading</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    }
+    <button
+      type="button"
+      class="theme-toggle"
+      [attr.aria-label]="theme() === 'day' ? 'Switch to night mode' : 'Switch to day mode'"
+      (click)="toggleTheme()"
+    >
+      @if (theme() === 'day') {
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" class="line" />
+        </svg>
+        <span class="toggle-label">Night</span>
+      } @else {
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" class="line" />
+          <path
+            d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"
+            class="line rays"
+          />
+        </svg>
+        <span class="toggle-label">Day</span>
+      }
+    </button>
+  </div>
+</nav>
+
+@if (chosen(); as c) {
+  <main class="main-page">
+    <!-- The reading for the card the visitor turned over -->
+    <section id="reading" class="reading" [attr.aria-label]="'The ' + c.name">
+      <header class="reading-header">
+        <p class="eyebrow">{{ c.numeral }} · You drew</p>
+        <h2>The {{ c.name }}</h2>
+        <p class="reading-intro">{{ c.intro }}</p>
+      </header>
+
+      <ol class="entries">
+        @for (e of c.entries; track e.heading + e.place) {
+          <li class="entry">
+            <div class="entry-meta">
+              @if (e.period) {
+                <span class="period">{{ e.period }}</span>
+              }
+            </div>
+            <div>
+              <h3>{{ e.heading }}</h3>
+              <p class="place">{{ e.place }}</p>
+              <ul>
+                @for (d of e.details; track d) {
+                  <li>{{ d }}</li>
+                }
+              </ul>
+              @if (e.link; as l) {
+                <a class="entry-link" [href]="l.href" target="_blank" rel="noopener"
+                  >{{ l.label }} →</a
+                >
+              }
+            </div>
+          </li>
+        }
+      </ol>
+
+      @if (c.gallery?.length) {
+        <h3 class="gallery-title">Selected works</h3>
+        <div class="gallery">
+          @for (w of c.gallery; track w.title) {
+            <figure class="work">
+              <div class="work-frame">
+                @if (w.src) {
+                  <img [src]="w.src" [alt]="w.title" loading="lazy" />
+                } @else {
+                  <span class="work-empty" aria-hidden="true">✦</span>
+                }
+              </div>
+              <figcaption>
+                <span class="work-title">{{ w.title }}</span>
+                @if (w.medium || w.year) {
+                  <span class="work-meta"
+                    >{{ w.medium }}
+                    @if (w.medium && w.year) {
+                      ,
+                    }
+                    {{ w.year }}</span
+                  >
+                }
+              </figcaption>
+            </figure>
+          }
+        </div>
+      }
+
+      <button type="button" class="seal-button again" (click)="chooseAnother()">
+        I'd love to choose another card
+      </button>
+    </section>
+
+    <div class="divider" aria-hidden="true"><span>☾ ✦ ☽</span></div>
+
+    <!-- About -->
+    <section id="about" class="about">
+      <figure class="portrait">
+        <img src="media/IMG_1872.JPG" alt="Portrait of Kai-Hui Yang" />
+        <figcaption>XVII · The Star</figcaption>
+      </figure>
+      <div class="about-text">
+        <h2>Who I am</h2>
+        <p>
+          I studied fine art and computational linguistics, and I've worked in software development.
+          I want to bring all of this into one job: building creative tools with generative AI.
+        </p>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"><span>☾ ✦ ☽</span></div>
+
+    <!-- Skills -->
+    <section id="skills" class="skills">
+      <h2>The Suits</h2>
+      <p class="section-intro">Five suits, one hand.</p>
+      <div class="suits">
+        @for (suit of suits; track suit.suit) {
+          <article class="suit">
+            <span class="corner tl">{{ suit.numeral }}</span>
+            <span class="corner tr">{{ suit.numeral }}</span>
+            <h3>{{ suit.suit }}</h3>
+            <ul>
+              @for (skill of suit.skills; track skill) {
+                <li>{{ skill }}</li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"><span>☾ ✦ ☽</span></div>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+      <h2>Ask the cards</h2>
+      <p>I'm open to freelance projects and full-time roles. Feel free to reach out.</p>
+      <a href="mailto:yangkathyde@gmail.com" class="seal-button">Send a message</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="social-links">
+      <a href="https://github.com/yangkathyde">GitHub</a>
+      <span aria-hidden="true">✦</span>
+      <a href="https://www.linkedin.com/in/kaihui-yang/">LinkedIn</a>
+    </div>
+    <p>© {{ year }} Kai-Hui Yang</p>
+  </footer>
+} @else {
+  <!-- The fortune teller's table: three face-down cards -->
+  <main class="table" [class.revealing]="flippingId()">
+    <h1>Welcome to Kai-Hui's portfolio</h1>
+    <p class="tagline">Turn over a card and see which side of me you draw.</p>
+
+    <div class="choices" role="group" aria-label="Three face-down cards">
+      @for (path of order(); track path.id; let i = $index) {
+        <button
+          type="button"
+          class="choice"
+          [style.--o]="i - 1"
+          [class.flipped]="flippingId() === path.id"
+          [class.dimmed]="flippingId() && flippingId() !== path.id"
+          [attr.aria-label]="
+            flippingId() === path.id ? 'The ' + path.name : 'Card ' + (i + 1) + ', face down'
+          "
+          [disabled]="!!flippingId()"
+          (click)="flip(path.id)"
+        >
+          <span class="card-inner">
+            <!-- Back: the same for every card, so nobody knows what they'll draw -->
+            <span class="face back" aria-hidden="true">
+              <span class="corner tl">✦</span>
+              <span class="corner tr">✦</span>
+              <span class="corner bl">✦</span>
+              <span class="corner br">✦</span>
+              <svg class="card-back" viewBox="0 0 100 150">
+                <path
+                  d="M50 10l2 5 5 .3-4 3.2 1.4 5-4.4-2.8-4.4 2.8 1.4-5-4-3.2 5-.3z"
+                  class="accent-fill"
+                />
+                <path
+                  d="M50 140l2-5 5-.3-4-3.2 1.4-5-4.4 2.8-4.4-2.8 1.4 5-4 3.2 5 .3z"
+                  class="accent-fill"
+                />
+                <path d="M40 34a11 11 0 0 0 20 0a13 13 0 0 1-20 0z" class="line accent-fill" />
+                <path d="M40 116a11 11 0 0 1 20 0a13 13 0 0 0-20 0z" class="line accent-fill" />
+                @for (r of rays; track r) {
+                  <line
+                    x1="50"
+                    y1="47"
+                    x2="50"
+                    [attr.y2]="r % 30 === 0 ? 40 : 43"
+                    [attr.transform]="'rotate(' + r + ' 50 75)'"
+                    class="line thin"
+                  />
+                }
+                <circle cx="50" cy="75" r="24" class="line" />
+                <circle cx="50" cy="75" r="18" class="line" fill="url(#crosshatch)" />
+                <path d="M32 75Q50 60 68 75Q50 90 32 75Z" class="line paper-fill" />
+                <circle cx="50" cy="75" r="6" class="line" fill="url(#hatch)" />
+                <circle cx="50" cy="75" r="2.4" class="fill" />
+                <circle cx="20" cy="40" r="1" class="fill" />
+                <circle cx="80" cy="40" r="1" class="fill" />
+                <circle cx="20" cy="110" r="1" class="fill" />
+                <circle cx="80" cy="110" r="1" class="fill" />
+              </svg>
+            </span>
+
+            <!-- Front: revealed when the card turns over -->
+            <span class="face front">
+              <span class="corner tl" aria-hidden="true">{{ path.numeral }}</span>
+              <span class="corner tr" aria-hidden="true">{{ path.numeral }}</span>
+              <span class="corner bl" aria-hidden="true">{{ path.numeral }}</span>
+              <span class="corner br" aria-hidden="true">{{ path.numeral }}</span>
+              <span class="art">
+                @if (path.image) {
+                  <img [src]="path.image" alt="" />
+                } @else {
+                  @switch (path.art) {
+                    @case ('brush') {
+                      <svg viewBox="0 0 100 110" aria-hidden="true">
+                        @for (r of [-60, -40, -20, 0, 20, 40, 60]; track r) {
+                          <line
+                            x1="50"
+                            y1="28"
+                            x2="50"
+                            y2="8"
+                            [attr.transform]="'rotate(' + r + ' 50 44)'"
+                            class="line thin"
+                          />
+                        }
+                        <path d="M30 100L62 44l6 3-28 58z" class="line" fill="url(#hatch)" />
+                        <path d="M62 44l6 3 6-12-6-3z" class="line" fill="url(#crosshatch)" />
+                        <path d="M68 32c2-10 8-18 14-22-1 8-4 18-8 25z" class="line accent-fill" />
+                        <path
+                          d="M20 30l1.5 4 4 .2-3.2 2.6 1.1 4-3.4-2.3-3.4 2.3 1.1-4-3.2-2.6 4-.2z"
+                          class="accent-fill"
+                        />
+                      </svg>
+                    }
+                    @case ('code') {
+                      <svg viewBox="0 0 100 110" aria-hidden="true">
+                        <path
+                          d="M60 18a30 30 0 1 0 0 60a38 38 0 0 1 0-60z"
+                          class="line"
+                          fill="url(#crosshatch)"
+                        />
+                        <path d="M30 88l-10 8 10 8M70 88l10 8-10 8M56 84l-12 24" class="line" />
+                        <path
+                          d="M78 26l1.5 4 4 .2-3.2 2.6 1.1 4-3.4-2.3-3.4 2.3 1.1-4-3.2-2.6 4-.2z"
+                          class="accent-fill"
+                        />
+                        <circle cx="84" cy="56" r="1.4" class="fill" />
+                        <circle cx="74" cy="70" r="1" class="fill" />
+                      </svg>
+                    }
+                    @case ('eye') {
+                      <svg viewBox="0 0 100 110" aria-hidden="true">
+                        @for (
+                          r of [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
+                          track r
+                        ) {
+                          <line
+                            x1="50"
+                            y1="22"
+                            x2="50"
+                            y2="10"
+                            [attr.transform]="'rotate(' + r + ' 50 54)'"
+                            class="line thin"
+                          />
+                        }
+                        <path d="M18 54Q50 24 82 54Q50 84 18 54Z" class="line paper-fill" />
+                        <circle cx="50" cy="54" r="14" class="line" fill="url(#hatch)" />
+                        <circle cx="50" cy="54" r="6" class="fill" />
+                        <circle cx="47" cy="51" r="1.6" class="paper-fill" />
+                        <path d="M50 70q-2 8 0 14q2-6 0-14z" class="line accent-fill" />
+                      </svg>
+                    }
+                  }
+                }
+              </span>
+              <span class="label">{{ path.name }}</span>
+            </span>
+          </span>
+        </button>
+      }
+    </div>
+
+    <p class="hint" aria-live="polite">
+      @if (flipped(); as f) {
+        You drew the {{ f.name }}…
+      } @else {
+        <span class="fine-only">Move your hand over the cards and turn one over.</span>
+        <span class="touch-only">Tap a card to turn it over.</span>
+      }
+    </p>
+
+    <!-- The visitor's hand, following the pointer (mouse and trackpad only) -->
+    <div class="hand" #hand aria-hidden="true">
+      <svg viewBox="0 0 120 178">
+        <defs>
+          <clipPath id="palm-clip">
+            <path
+              d="M15 98C12 118 16 136 27 147L31 154H87L90 145C98 136 104 126 107 113L94 101L88 94Q50 88 15 98Z"
+            />
+          </clipPath>
+        </defs>
+        <!-- Fingers: pinky, ring, middle, index -->
+        <g transform="rotate(-10 22 100)">
+          <rect x="14" y="50" width="16" height="54" rx="8" class="line paper-fill" />
+          <rect x="14" y="50" width="5" height="54" fill="url(#hatch)" />
+          <path d="M17 70h10M17 85h10" class="line thin" />
+          <text x="22" y="64" class="glyph">☿</text>
+        </g>
+        <g transform="rotate(-4 40 100)">
+          <rect x="31" y="27" width="18" height="77" rx="9" class="line paper-fill" />
+          <rect x="31" y="27" width="5" height="77" fill="url(#hatch)" />
+          <path d="M34 54h12M34 76h12" class="line thin" />
+          <text x="40" y="45" class="glyph">☉</text>
+        </g>
+        <g>
+          <rect x="50" y="14" width="19" height="90" rx="9.5" class="line paper-fill" />
+          <rect x="50" y="14" width="5" height="90" fill="url(#hatch)" />
+          <path d="M53 44h13M53 70h13" class="line thin" />
+          <text x="59.5" y="33" class="glyph">♄</text>
+        </g>
+        <g transform="rotate(5 79 100)">
+          <rect x="70" y="25" width="18" height="79" rx="9" class="line paper-fill" />
+          <rect x="70" y="25" width="5" height="79" fill="url(#hatch)" />
+          <path d="M73 52h12M73 76h12" class="line thin" />
+          <text x="79" y="44" class="glyph">♃</text>
+        </g>
+        <!-- Thumb -->
+        <g transform="rotate(40 96 128)">
+          <rect x="87" y="76" width="19" height="56" rx="9.5" class="line paper-fill" />
+          <path d="M90 98h13" class="line thin" />
+        </g>
+        <!-- Palm -->
+        <path
+          d="M15 98C12 118 16 136 27 147L31 154H87L90 145C98 136 104 126 107 113L94 101L88 94Q50 88 15 98Z"
+          class="line paper-fill"
+        />
+        <g clip-path="url(#palm-clip)">
+          <rect x="8" y="90" width="15" height="70" fill="url(#hatch)" />
+          <rect x="8" y="140" width="100" height="20" fill="url(#hatch)" opacity="0.6" />
+        </g>
+        <!-- Lines of the palm -->
+        <path d="M19 108Q50 99 86 104" class="line thin" />
+        <path d="M21 119Q46 113 74 126" class="line thin" />
+        <path d="M86 103Q64 118 71 150" class="line thin" />
+        <path d="M57 150Q54 128 59 106" class="line thin" />
+        <path d="M30 147H87" class="line thin" />
+        <text x="88" y="132" class="glyph">♀</text>
+        <text x="36" y="136" class="glyph">☽</text>
+        <!-- Ruffled cuff -->
+        <path
+          d="M22 152q4-6 8 0q4-6 8 0q4-6 8 0q4-6 8 0q4-6 8 0q4-6 8 0q4-6 8 0q4-6 8 0l4 18q-4 6-8 0q-4 6-8 0q-4 6-8 0q-4 6-8 0q-4 6-8 0q-4 6-8 0q-4 6-8 0q-4 6-8 0q-4 6-8 0z"
+          class="line paper-fill"
+        />
+        <path
+          d="M22 152q4-6 8 0q4-6 8 0q4-6 8 0q4-6 8 0q4-6 8 0q4-6 8 0q4-6 8 0q4-6 8 0l4 18q-4 6-8 0q-4 6-8 0q-4 6-8 0q-4 6-8 0q-4 6-8 0q-4 6-8 0q-4 6-8 0q-4 6-8 0q-4 6-8 0z"
+          fill="url(#crosshatch)"
+        />
+        <path
+          d="M30 152l-2 18M46 152l-2 18M62 152l-1 18M78 152l1 18M94 152l2 18"
+          class="line thin"
+        />
+      </svg>
+    </div>
+  </main>
+}
