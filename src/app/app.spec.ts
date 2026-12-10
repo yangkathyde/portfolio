@@ -63,18 +63,23 @@ describe('App', () => {
     expect(location.search).toBe(`?card=${name.toLowerCase()}`);
   });
 
-  it('should show art experience and works for the Artist', async () => {
+  it('should show art training and the Koojiu game for the Artist', async () => {
     const { el, draw } = await render();
     await draw('Artist');
     const reading = el.querySelector('#reading')!;
     expect(reading.textContent).toContain('Taipei National University of the Arts');
-    expect(reading.querySelectorAll('.work').length).toBeGreaterThan(0);
+    const link = reading.querySelector<HTMLAnchorElement>('.entry-link');
+    expect(link?.href).toBe('https://play.koojiu.com/gingerbread/');
+    expect(reading.querySelector('.gallery')).toBeNull();
   });
 
   it('should show two roles for the Developer', async () => {
     const { el, draw } = await render();
     await draw('Developer');
-    expect(el.querySelectorAll('#reading .entry').length).toBe(2);
+    const entries = el.querySelectorAll('#reading .entry');
+    expect(entries.length).toBe(2);
+    expect(entries[0].textContent).toContain('Bosch Manufacturing Solutions');
+    expect(entries[1].textContent).toContain('Crypto Arsenal');
     expect(el.querySelector('#reading .gallery')).toBeNull();
   });
 

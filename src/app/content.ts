@@ -1,6 +1,5 @@
 /**
  * Everything the three cards reveal. Edit the text here; the page updates itself.
- * Lines marked TODO are placeholders waiting for your real details.
  */
 
 export interface Entry {
@@ -8,6 +7,8 @@ export interface Entry {
   place: string;
   period?: string;
   details: string[];
+  /** Optional link shown under the details, e.g. a live project or a repository. */
+  link?: { label: string; href: string };
 }
 
 export interface Artwork {
@@ -38,35 +39,38 @@ export const PATHS: Path[] = [
     name: 'Artist',
     art: 'brush',
     intro:
-      'Before I wrote code, I painted. Fine art training taught me composition, colour and patience, and it still shapes every interface I build.',
+      'Before I wrote code, I painted. Fine art taught me composition, colour and visual hierarchy, and that training still shapes every interface I build.',
     entries: [
       {
-        heading: 'Bachelor of Fine Arts',
+        heading: 'B.F.A. Fine Arts (Painting)',
         place: 'Taipei National University of the Arts, Taiwan',
-        period: '', // TODO: years, e.g. '2012 – 2016'
+        period: 'Sep 2016 – Sep 2020',
         details: [
-          'Studied oil painting, watercolor, drawing, Chinese ink painting and calligraphy.',
-          // TODO: exhibitions, awards or notable projects
+          'Trained in composition, colour and visual hierarchy across painting, drawing and ink painting.',
+          'Studied animation, making short animated works with attention to motion, timing and rhythm.',
+          'Designed portfolio layouts and prepared artwork for print and web in Adobe Photoshop.',
+          'Co-organised and curated exhibitions, coordinating artists and setup to meet fixed opening dates.',
         ],
+      },
+      {
+        heading: 'Koojiu Game: Interactive Colouring Web Game',
+        place: 'Personal project',
+        details: [
+          'Hand-illustrated and coded a browser game with drag-and-drop decorating, CSS animations and PNG/PDF export.',
+          'Built with vanilla JavaScript and Canvas.',
+        ],
+        link: { label: 'Play the game', href: 'https://play.koojiu.com/gingerbread/' },
       },
       {
         heading: 'Creative AI',
-        place: 'Independent practice',
+        place: 'Ongoing practice',
         details: [
-          'Making images with ComfyUI and FLUX, including the card art on this site.',
-          'Bringing a painter’s eye to prompt design and image workflows.',
+          'Learning ComfyUI and exploring image workflows, bringing a painter’s eye to prompt design.',
         ],
       },
     ],
-    // TODO: put your images in public/media/art/ and fill in src, title, medium and year.
-    gallery: [
-      { title: 'Artwork I', medium: 'Oil on canvas' },
-      { title: 'Artwork II', medium: 'Watercolor' },
-      { title: 'Artwork III', medium: 'Chinese ink' },
-      { title: 'Artwork IV', medium: 'Calligraphy' },
-      { title: 'Artwork V', medium: 'Drawing' },
-      { title: 'Artwork VI', medium: 'ComfyUI / FLUX' },
-    ],
+    // Add artworks here once the images are in public/media/art/, for example:
+    // gallery: [{ title: 'Harbour', medium: 'Oil on canvas', year: '2019', src: 'media/art/harbour.jpg' }],
   },
   {
     id: 'developer',
@@ -74,23 +78,29 @@ export const PATHS: Path[] = [
     name: 'Developer',
     art: 'code',
     intro:
-      'I build front ends that feel considered: clear structure, careful detail and code a team can keep working on.',
+      'I build across the stack with a designer’s eye: Angular and React on the front, C# and ASP.NET Core behind it, and code a team can keep working on.',
     entries: [
       {
-        heading: 'Web3 Front-end Engineer (Intern)',
-        place: 'Company name', // TODO: company
-        period: '', // TODO: dates
+        heading: 'Software Developer (Internship)',
+        place: 'Bosch Manufacturing Solutions · Stuttgart',
+        period: 'Aug 2025 – Jan 2026',
         details: [
-          'Built front-end features in an agile team.',
-          // TODO: what you built, the stack you used, results
+          'Developed and extended front-end components with Angular and TypeScript.',
+          'Built backend features with C# and ASP.NET Core, including database integration with PostgreSQL and MongoDB.',
+          'Analysed and fixed bugs across the full stack and optimised existing features.',
+          'Gathered requirements and moderated alignment meetings within international development teams.',
+          'Wrote and maintained technical documentation, and deployed applications with Docker.',
         ],
       },
       {
-        heading: 'Role title', // TODO: role at your second company
-        place: 'Company name', // TODO: company
-        period: '', // TODO: dates
+        heading: 'Web3 Front-end Engineer (Internship)',
+        place: 'Crypto Arsenal · Remote, part-time',
+        period: 'Feb 2025 – Jan 2026',
         details: [
-          'What you worked on.', // TODO
+          'Built and maintained a component library of basic and composite UI components.',
+          'Developed website components with React, TypeScript and Tailwind, documented in Storybook.',
+          'Worked in agile sprints: planning, Scrum meetings, reviews and implementation.',
+          'Managed code with Git: branches, pull requests and code reviews.',
         ],
       },
     ],
@@ -101,15 +111,38 @@ export const PATHS: Path[] = [
     name: 'Linguist',
     art: 'eye',
     intro:
-      'Computational linguistics is where language meets code. It’s how I learned to think about what machines understand, and what they miss.',
+      'Computational linguistics is where language meets code. It taught me to think about what machines understand, and what they miss.',
     entries: [
       {
-        heading: 'BA International Studies in Computational Linguistics (ISCL)',
-        place: 'University of Tübingen, Germany',
-        period: '', // TODO: years
+        heading: 'B.A. International Studies in Computational Linguistics (ISCL)',
+        place: 'Eberhard Karls Universität Tübingen, Germany',
+        period: 'Oct 2022 – Sep 2026',
         details: [
-          'Programming in Java and Python, natural language processing and linguistic theory.',
-          // TODO: thesis, projects, research assistant work, courses you're proud of
+          'Programming and scripting in Python and Java.',
+          'Machine learning, neural networks and NLP: a solid foundation for evaluating and working with AI tools.',
+          'Built several websites for different use cases with HTML, CSS and JavaScript.',
+        ],
+      },
+      {
+        heading: 'Bachelor’s Thesis: LLMs and Taiwanese Proverbs',
+        place: 'University of Tübingen',
+        details: [
+          'Evaluated four large language models on 468 Taiwanese proverbs.',
+          'Built the datasets, designed the prompts and automated scoring with BERTScore.',
+          'Ran statistical analyses (Friedman, Wilcoxon, McNemar) in Python.',
+        ],
+        link: {
+          label: 'Data and analyses on GitHub',
+          href: 'https://github.com/yangkathyde/bachelor-thesis-taiwanese-proverbs',
+        },
+      },
+      {
+        heading: 'Student Research Assistant: Lexical Tones in Mandarin',
+        place: 'University of Tübingen',
+        period: 'Feb 2024 – Apr 2024',
+        details: [
+          'Cleaned and analysed large spontaneous-speech datasets in R, including outlier filtering.',
+          'Presented results in structured tables and charts.',
         ],
       },
     ],

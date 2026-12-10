@@ -604,6 +604,23 @@ main {
   margin-top: 0.25rem;
 }
 
+.entry-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-family: var(--caps);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  border-bottom: 1px solid var(--frame);
+  padding-bottom: 0.15rem;
+  transition: border-color 0.3s;
+}
+
+.entry-link:hover {
+  border-color: var(--ink);
+}
+
 .gallery-title {
   text-align: center;
   font-size: 0.75rem;

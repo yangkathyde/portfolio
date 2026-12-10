@@ -83,6 +83,11 @@
                   <li>{{ d }}</li>
                 }
               </ul>
+              @if (e.link; as l) {
+                <a class="entry-link" [href]="l.href" target="_blank" rel="noopener"
+                  >{{ l.label }} →</a
+                >
+              }
             </div>
           </li>
         }
